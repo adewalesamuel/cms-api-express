@@ -1,0 +1,1 @@
+{"version":3,"file":"factory.d.ts","sourceRoot":"","sources":["../../../src/core/popup/factory.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,MAAM,oBAAoB,CAAC;AACvC,OAAO,WAAW,MAAM,UAAU,CAAC;AACnC,OAAO,EAAE,aAAa,EAAE,MAAM,cAAc,CAAC;AAE7C,MAAM,CAAC,OAAO,OAAO,YAAa,YAAW,aAAa;IAEtD,cAAe;IAEf,aAAa,CAAC,KAAK,EAAE,WAAW,GAAG,KAAK,CAkBvC;IAED,aAAa,CAAC,KAAK,EAAE,KAAK,GAAG,WAAW,CAevC;CACJ"}

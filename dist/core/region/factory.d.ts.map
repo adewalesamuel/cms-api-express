@@ -1,0 +1,1 @@
+{"version":3,"file":"factory.d.ts","sourceRoot":"","sources":["../../../src/core/region/factory.ts"],"names":[],"mappings":"AAAA,OAAO,MAAM,MAAM,qBAAqB,CAAC;AACzC,OAAO,YAAY,MAAM,UAAU,CAAC;AACpC,OAAO,EAAE,cAAc,EAAE,MAAM,cAAc,CAAC;AAE9C,MAAM,CAAC,OAAO,OAAO,aAAc,YAAW,cAAc;IAExD,cAAe;IAEf,aAAa,CAAC,MAAM,EAAE,YAAY,GAAG,MAAM,CAY1C;IAED,aAAa,CAAC,KAAK,EAAE,MAAM,GAAG,YAAY,CASzC;CACJ"}

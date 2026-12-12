@@ -1,0 +1,1 @@
+{"version":3,"file":"entity.js","sourceRoot":"","sources":["../../../src/core/role/entity.ts"],"names":[],"mappings":";;AAAA;IAEe,EAAE;IACR,KAAK;IACL,cAAc;IACd,SAAS;IACT,SAAS;IACH,SAAS;IACT,SAAS;IAPpB,YACW,EAAiB,EACvB,KAAoB,EACpB,cAAyD,EACzD,SAAyB,EACzB,SAAwB,EAClB,SAAwB,EACxB,SAAwB;kBANxB,EAAE;qBACR,KAAK;8BACL,cAAc;yBACd,SAAS;yBACT,SAAS;yBACH,SAAS;yBACT,SAAS;IACjB,CAAC;CACP"}
