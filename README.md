@@ -23,7 +23,7 @@ A RESTful API for a Content Management System built with **Express**, **TypeScri
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/your-org/cms-api.git
+   git clone https://github.com/adewalesamuel/cms-api-express
    cd cms-api
    ```
 
