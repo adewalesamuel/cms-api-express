@@ -25,6 +25,8 @@ export interface IUserRepository {
     ): Promise<(UserEntity[] | Record<string, any>)[]>
 	 
 	getById(id: number): Promise<UserEntity | null>
+
+    getByEmail(email: string): Promise<UserEntity | null>
 	
 	save(user: UserEntity): Promise<UserEntity>
 

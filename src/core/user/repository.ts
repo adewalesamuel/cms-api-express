@@ -37,6 +37,12 @@ export default class UserRepository implements IUserRepository {
         if (!model) return null;
         return this.factory.modelToEntity(model);
     }
+
+    async getByEmail(email: string): Promise<UserEntity | null> {
+        const model = await User.findOne({where: {email}});
+        if (!model) return null;
+        return this.factory.modelToEntity(model);
+    }
 	
 	async save(user: UserEntity): Promise<UserEntity> {
         const model: User = this.factory.entityToModel(user);

@@ -1,1 +1,0 @@
-{"version":3,"file":"factory.d.ts","sourceRoot":"","sources":["../../../src/core/job/factory.ts"],"names":[],"mappings":"AAAA,OAAO,GAAG,MAAM,kBAAkB,CAAC;AACnC,OAAO,SAAS,MAAM,UAAU,CAAC;AACjC,OAAO,EAAE,WAAW,EAAE,MAAM,cAAc,CAAC;AAE3C,MAAM,CAAC,OAAO,OAAO,UAAW,YAAW,WAAW;IAElD,cAAe;IAEf,aAAa,CAAC,GAAG,EAAE,SAAS,GAAG,GAAG,CAajC;IAED,aAAa,CAAC,KAAK,EAAE,GAAG,GAAG,SAAS,CAUnC;CACJ"}

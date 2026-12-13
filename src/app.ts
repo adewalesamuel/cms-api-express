@@ -37,6 +37,7 @@ import sectionRouter from './routes/section';
 import sectionTypeRouter from './routes/section-type';
 import serviceRouter from './routes/service';
 import userTokenRouter from './routes/user-token';
+import authRouter from './routes/auth';
 
 const app = express();
 
@@ -89,6 +90,7 @@ app.use(sectionRouter);
 app.use(sectionTypeRouter);
 app.use(serviceRouter);
 app.use(userTokenRouter);
+app.use(authRouter);
 
 app.use(notFoundHandler)
 app.use(errorHandler)

@@ -1,1 +1,0 @@
-{"version":3,"file":"entity.js","sourceRoot":"","sources":["../../../src/core/menu/entity.ts"],"names":[],"mappings":";;AAAA;IAEe,EAAE;IACR,KAAK;IACL,IAAI;IACJ,SAAS;IACT,SAAS;IACH,SAAS;IACT,SAAS;IAPpB,YACW,EAAiB,EACvB,KAAoB,EACpB,IAAmB,EACnB,SAAyB,EACzB,SAAwB,EAClB,SAAwB,EACxB,SAAwB;kBANxB,EAAE;qBACR,KAAK;oBACL,IAAI;yBACJ,SAAS;yBACT,SAAS;yBACH,SAAS;yBACT,SAAS;IACjB,CAAC;CACP"}

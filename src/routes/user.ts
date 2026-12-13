@@ -3,13 +3,14 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import UserEntity from "../core/user/entity";
 import UserFactory from "../core/user/factory";
 import UserSerializer from "../core/user/serializer";
 import UserRepository from "../core/user/repository";
 import UserValidator from "../core/user/validator";
 import UserService from "../core/user/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/users`;
 const userRouter = Router();
@@ -20,7 +21,8 @@ const userService = new UserService(
 );
 
 userRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser, 
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;

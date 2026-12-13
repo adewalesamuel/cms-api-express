@@ -19,6 +19,11 @@ const config = {
         pool: {
             max: Number(process.env['DB_POOL_MAX']) || 5
         }
+    },
+
+    jwt: {
+        secret: process.env["JWT_SECRET"] || '',
+        exp: Number(process.env["JWT_EXPIRE_IN_HOURS"]) || 3
     }
 } as const
 
