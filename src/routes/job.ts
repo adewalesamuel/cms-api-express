@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import JobEntity from "../core/job/entity";
 import JobFactory from "../core/job/factory";
 import JobSerializer from "../core/job/serializer";
 import JobRepository from "../core/job/repository";
 import JobValidator from "../core/job/validator";
 import JobService from "../core/job/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/jobs`;
 const jobRouter = Router();
-const jobValidator = new JobValidator();
-const jobSerializer = new JobSerializer();
+const jobValidator = new JobValidator;
+const jobSerializer = new JobSerializer;
 const jobService = new JobService(
-    new JobRepository(new JobFactory())
+    new JobRepository(new JobFactory)
 );
 
 jobRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ jobRouter.get(
 });
 
 jobRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = jobValidator.validate(
@@ -64,6 +67,7 @@ jobRouter.post(
 jobRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ jobRouter.get(
 
 jobRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ jobRouter.put(
 
 jobRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

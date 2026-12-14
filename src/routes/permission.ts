@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import PermissionEntity from "../core/permission/entity";
 import PermissionFactory from "../core/permission/factory";
 import PermissionSerializer from "../core/permission/serializer";
 import PermissionRepository from "../core/permission/repository";
 import PermissionValidator from "../core/permission/validator";
 import PermissionService from "../core/permission/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/permissions`;
 const permissionRouter = Router();
-const permissionValidator = new PermissionValidator();
-const permissionSerializer = new PermissionSerializer();
+const permissionValidator = new PermissionValidator;
+const permissionSerializer = new PermissionSerializer;
 const permissionService = new PermissionService(
-    new PermissionRepository(new PermissionFactory())
+    new PermissionRepository(new PermissionFactory)
 );
 
 permissionRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ permissionRouter.get(
 });
 
 permissionRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = permissionValidator.validate(
@@ -64,6 +67,7 @@ permissionRouter.post(
 permissionRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ permissionRouter.get(
 
 permissionRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ permissionRouter.put(
 
 permissionRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

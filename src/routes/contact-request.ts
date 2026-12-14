@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import ContactRequestEntity from "../core/contact-request/entity";
 import ContactRequestFactory from "../core/contact-request/factory";
 import ContactRequestSerializer from "../core/contact-request/serializer";
 import ContactRequestRepository from "../core/contact-request/repository";
 import ContactRequestValidator from "../core/contact-request/validator";
 import ContactRequestService from "../core/contact-request/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/contact-requests`;
 const contactRequestRouter = Router();
-const contactRequestValidator = new ContactRequestValidator();
-const contactRequestSerializer = new ContactRequestSerializer();
+const contactRequestValidator = new ContactRequestValidator;
+const contactRequestSerializer = new ContactRequestSerializer;
 const contactRequestService = new ContactRequestService(
-    new ContactRequestRepository(new ContactRequestFactory())
+    new ContactRequestRepository(new ContactRequestFactory)
 );
 
 contactRequestRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ contactRequestRouter.get(
 });
 
 contactRequestRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = contactRequestValidator.validate(
@@ -64,6 +67,7 @@ contactRequestRouter.post(
 contactRequestRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ contactRequestRouter.get(
 
 contactRequestRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ contactRequestRouter.put(
 
 contactRequestRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

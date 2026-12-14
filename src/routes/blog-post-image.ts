@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import BlogPostImageEntity from "../core/blog-post-image/entity";
 import BlogPostImageFactory from "../core/blog-post-image/factory";
 import BlogPostImageSerializer from "../core/blog-post-image/serializer";
 import BlogPostImageRepository from "../core/blog-post-image/repository";
 import BlogPostImageValidator from "../core/blog-post-image/validator";
 import BlogPostImageService from "../core/blog-post-image/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/blog-post-images`;
 const blogPostImageRouter = Router();
-const blogPostImageValidator = new BlogPostImageValidator();
-const blogPostImageSerializer = new BlogPostImageSerializer();
+const blogPostImageValidator = new BlogPostImageValidator;
+const blogPostImageSerializer = new BlogPostImageSerializer;
 const blogPostImageService = new BlogPostImageService(
-    new BlogPostImageRepository(new BlogPostImageFactory())
+    new BlogPostImageRepository(new BlogPostImageFactory)
 );
 
 blogPostImageRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ blogPostImageRouter.get(
 });
 
 blogPostImageRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = blogPostImageValidator.validate(
@@ -64,6 +67,7 @@ blogPostImageRouter.post(
 blogPostImageRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ blogPostImageRouter.get(
 
 blogPostImageRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ blogPostImageRouter.put(
 
 blogPostImageRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

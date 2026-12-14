@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import FaqEntity from "../core/faq/entity";
 import FaqFactory from "../core/faq/factory";
 import FaqSerializer from "../core/faq/serializer";
 import FaqRepository from "../core/faq/repository";
 import FaqValidator from "../core/faq/validator";
 import FaqService from "../core/faq/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/faqs`;
 const faqRouter = Router();
-const faqValidator = new FaqValidator();
-const faqSerializer = new FaqSerializer();
+const faqValidator = new FaqValidator;
+const faqSerializer = new FaqSerializer;
 const faqService = new FaqService(
-    new FaqRepository(new FaqFactory())
+    new FaqRepository(new FaqFactory)
 );
 
 faqRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ faqRouter.get(
 });
 
 faqRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = faqValidator.validate(
@@ -64,6 +67,7 @@ faqRouter.post(
 faqRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ faqRouter.get(
 
 faqRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ faqRouter.put(
 
 faqRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

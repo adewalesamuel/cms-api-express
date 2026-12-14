@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import RoleEntity from "../core/role/entity";
 import RoleFactory from "../core/role/factory";
 import RoleSerializer from "../core/role/serializer";
 import RoleRepository from "../core/role/repository";
 import RoleValidator from "../core/role/validator";
 import RoleService from "../core/role/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/roles`;
 const roleRouter = Router();
-const roleValidator = new RoleValidator();
-const roleSerializer = new RoleSerializer();
+const roleValidator = new RoleValidator;
+const roleSerializer = new RoleSerializer;
 const roleService = new RoleService(
-    new RoleRepository(new RoleFactory())
+    new RoleRepository(new RoleFactory)
 );
 
 roleRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ roleRouter.get(
 });
 
 roleRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = roleValidator.validate(
@@ -64,6 +67,7 @@ roleRouter.post(
 roleRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ roleRouter.get(
 
 roleRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ roleRouter.put(
 
 roleRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

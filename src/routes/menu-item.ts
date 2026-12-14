@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import MenuItemEntity from "../core/menu-item/entity";
 import MenuItemFactory from "../core/menu-item/factory";
 import MenuItemSerializer from "../core/menu-item/serializer";
 import MenuItemRepository from "../core/menu-item/repository";
 import MenuItemValidator from "../core/menu-item/validator";
 import MenuItemService from "../core/menu-item/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/menu-items`;
 const menuItemRouter = Router();
-const menuItemValidator = new MenuItemValidator();
-const menuItemSerializer = new MenuItemSerializer();
+const menuItemValidator = new MenuItemValidator;
+const menuItemSerializer = new MenuItemSerializer;
 const menuItemService = new MenuItemService(
-    new MenuItemRepository(new MenuItemFactory())
+    new MenuItemRepository(new MenuItemFactory)
 );
 
 menuItemRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ menuItemRouter.get(
 });
 
 menuItemRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = menuItemValidator.validate(
@@ -64,6 +67,7 @@ menuItemRouter.post(
 menuItemRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ menuItemRouter.get(
 
 menuItemRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ menuItemRouter.put(
 
 menuItemRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

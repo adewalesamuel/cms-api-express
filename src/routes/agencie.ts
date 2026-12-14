@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import AgencieEntity from "../core/agencie/entity";
 import AgencieFactory from "../core/agencie/factory";
 import AgencieSerializer from "../core/agencie/serializer";
 import AgencieRepository from "../core/agencie/repository";
 import AgencieValidator from "../core/agencie/validator";
 import AgencieService from "../core/agencie/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/agencies`;
 const agencieRouter = Router();
-const agencieValidator = new AgencieValidator();
-const agencieSerializer = new AgencieSerializer();
+const agencieValidator = new AgencieValidator;
+const agencieSerializer = new AgencieSerializer;
 const agencieService = new AgencieService(
-    new AgencieRepository(new AgencieFactory())
+    new AgencieRepository(new AgencieFactory)
 );
 
 agencieRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ agencieRouter.get(
 });
 
 agencieRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = agencieValidator.validate(
@@ -64,6 +67,7 @@ agencieRouter.post(
 agencieRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ agencieRouter.get(
 
 agencieRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ agencieRouter.put(
 
 agencieRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

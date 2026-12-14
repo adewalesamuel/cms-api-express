@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import RegionEntity from "../core/region/entity";
 import RegionFactory from "../core/region/factory";
 import RegionSerializer from "../core/region/serializer";
 import RegionRepository from "../core/region/repository";
 import RegionValidator from "../core/region/validator";
 import RegionService from "../core/region/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/regions`;
 const regionRouter = Router();
-const regionValidator = new RegionValidator();
-const regionSerializer = new RegionSerializer();
+const regionValidator = new RegionValidator;
+const regionSerializer = new RegionSerializer;
 const regionService = new RegionService(
-    new RegionRepository(new RegionFactory())
+    new RegionRepository(new RegionFactory)
 );
 
 regionRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ regionRouter.get(
 });
 
 regionRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = regionValidator.validate(
@@ -64,6 +67,7 @@ regionRouter.post(
 regionRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ regionRouter.get(
 
 regionRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ regionRouter.put(
 
 regionRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

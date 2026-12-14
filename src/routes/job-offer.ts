@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import JobOfferEntity from "../core/job-offer/entity";
 import JobOfferFactory from "../core/job-offer/factory";
 import JobOfferSerializer from "../core/job-offer/serializer";
 import JobOfferRepository from "../core/job-offer/repository";
 import JobOfferValidator from "../core/job-offer/validator";
 import JobOfferService from "../core/job-offer/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/job-offers`;
 const jobOfferRouter = Router();
-const jobOfferValidator = new JobOfferValidator();
-const jobOfferSerializer = new JobOfferSerializer();
+const jobOfferValidator = new JobOfferValidator;
+const jobOfferSerializer = new JobOfferSerializer;
 const jobOfferService = new JobOfferService(
-    new JobOfferRepository(new JobOfferFactory())
+    new JobOfferRepository(new JobOfferFactory)
 );
 
 jobOfferRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ jobOfferRouter.get(
 });
 
 jobOfferRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = jobOfferValidator.validate(
@@ -64,6 +67,7 @@ jobOfferRouter.post(
 jobOfferRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ jobOfferRouter.get(
 
 jobOfferRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ jobOfferRouter.put(
 
 jobOfferRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

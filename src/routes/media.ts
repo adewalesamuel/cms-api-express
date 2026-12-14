@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import MediaEntity from "../core/media/entity";
 import MediaFactory from "../core/media/factory";
 import MediaSerializer from "../core/media/serializer";
 import MediaRepository from "../core/media/repository";
 import MediaValidator from "../core/media/validator";
 import MediaService from "../core/media/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/medias`;
 const mediaRouter = Router();
-const mediaValidator = new MediaValidator();
-const mediaSerializer = new MediaSerializer();
+const mediaValidator = new MediaValidator;
+const mediaSerializer = new MediaSerializer;
 const mediaService = new MediaService(
-    new MediaRepository(new MediaFactory())
+    new MediaRepository(new MediaFactory)
 );
 
 mediaRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ mediaRouter.get(
 });
 
 mediaRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = mediaValidator.validate(
@@ -64,6 +67,7 @@ mediaRouter.post(
 mediaRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ mediaRouter.get(
 
 mediaRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ mediaRouter.put(
 
 mediaRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

@@ -14,15 +14,15 @@ import UserService from "../core/user/service";
 
 const ENDPOINT = `${config.apiPrefix}/users`;
 const userRouter = Router();
-const userValidator = new UserValidator();
-const userSerializer = new UserSerializer();
+const userValidator = new UserValidator;
+const userSerializer = new UserSerializer;
 const userService = new UserService(
-    new UserRepository(new UserFactory())
+    new UserRepository(new UserFactory)
 );
 
 userRouter.get(
     `${ENDPOINT}`,
-    checkAuthUser, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -46,7 +46,8 @@ userRouter.get(
 });
 
 userRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = userValidator.validate(
@@ -66,6 +67,7 @@ userRouter.post(
 userRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -81,7 +83,8 @@ userRouter.get(
 
 userRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -102,7 +105,8 @@ userRouter.put(
 
 userRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

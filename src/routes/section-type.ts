@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import SectionTypeEntity from "../core/section-type/entity";
 import SectionTypeFactory from "../core/section-type/factory";
 import SectionTypeSerializer from "../core/section-type/serializer";
 import SectionTypeRepository from "../core/section-type/repository";
 import SectionTypeValidator from "../core/section-type/validator";
 import SectionTypeService from "../core/section-type/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/section-types`;
 const sectionTypeRouter = Router();
-const sectionTypeValidator = new SectionTypeValidator();
-const sectionTypeSerializer = new SectionTypeSerializer();
+const sectionTypeValidator = new SectionTypeValidator;
+const sectionTypeSerializer = new SectionTypeSerializer;
 const sectionTypeService = new SectionTypeService(
-    new SectionTypeRepository(new SectionTypeFactory())
+    new SectionTypeRepository(new SectionTypeFactory)
 );
 
 sectionTypeRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ sectionTypeRouter.get(
 });
 
 sectionTypeRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = sectionTypeValidator.validate(
@@ -64,6 +67,7 @@ sectionTypeRouter.post(
 sectionTypeRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ sectionTypeRouter.get(
 
 sectionTypeRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ sectionTypeRouter.put(
 
 sectionTypeRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

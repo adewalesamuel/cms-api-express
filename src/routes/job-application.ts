@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import JobApplicationEntity from "../core/job-application/entity";
 import JobApplicationFactory from "../core/job-application/factory";
 import JobApplicationSerializer from "../core/job-application/serializer";
 import JobApplicationRepository from "../core/job-application/repository";
 import JobApplicationValidator from "../core/job-application/validator";
 import JobApplicationService from "../core/job-application/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/job-applications`;
 const jobApplicationRouter = Router();
-const jobApplicationValidator = new JobApplicationValidator();
-const jobApplicationSerializer = new JobApplicationSerializer();
+const jobApplicationValidator = new JobApplicationValidator;
+const jobApplicationSerializer = new JobApplicationSerializer;
 const jobApplicationService = new JobApplicationService(
-    new JobApplicationRepository(new JobApplicationFactory())
+    new JobApplicationRepository(new JobApplicationFactory)
 );
 
 jobApplicationRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ jobApplicationRouter.get(
 });
 
 jobApplicationRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = jobApplicationValidator.validate(
@@ -64,6 +67,7 @@ jobApplicationRouter.post(
 jobApplicationRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ jobApplicationRouter.get(
 
 jobApplicationRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ jobApplicationRouter.put(
 
 jobApplicationRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

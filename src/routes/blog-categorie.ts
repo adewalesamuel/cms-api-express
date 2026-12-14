@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import BlogCategorieEntity from "../core/blog-categorie/entity";
 import BlogCategorieFactory from "../core/blog-categorie/factory";
 import BlogCategorieSerializer from "../core/blog-categorie/serializer";
 import BlogCategorieRepository from "../core/blog-categorie/repository";
 import BlogCategorieValidator from "../core/blog-categorie/validator";
 import BlogCategorieService from "../core/blog-categorie/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/blog-categories`;
 const blogCategorieRouter = Router();
-const blogCategorieValidator = new BlogCategorieValidator();
-const blogCategorieSerializer = new BlogCategorieSerializer();
+const blogCategorieValidator = new BlogCategorieValidator;
+const blogCategorieSerializer = new BlogCategorieSerializer;
 const blogCategorieService = new BlogCategorieService(
-    new BlogCategorieRepository(new BlogCategorieFactory())
+    new BlogCategorieRepository(new BlogCategorieFactory)
 );
 
 blogCategorieRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ blogCategorieRouter.get(
 });
 
 blogCategorieRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = blogCategorieValidator.validate(
@@ -64,6 +67,7 @@ blogCategorieRouter.post(
 blogCategorieRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ blogCategorieRouter.get(
 
 blogCategorieRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ blogCategorieRouter.put(
 
 blogCategorieRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

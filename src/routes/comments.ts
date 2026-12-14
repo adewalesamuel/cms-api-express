@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import CommentsEntity from "../core/comments/entity";
 import CommentsFactory from "../core/comments/factory";
 import CommentsSerializer from "../core/comments/serializer";
 import CommentsRepository from "../core/comments/repository";
 import CommentsValidator from "../core/comments/validator";
 import CommentsService from "../core/comments/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/commentss`;
 const commentsRouter = Router();
-const commentsValidator = new CommentsValidator();
-const commentsSerializer = new CommentsSerializer();
+const commentsValidator = new CommentsValidator;
+const commentsSerializer = new CommentsSerializer;
 const commentsService = new CommentsService(
-    new CommentsRepository(new CommentsFactory())
+    new CommentsRepository(new CommentsFactory)
 );
 
 commentsRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ commentsRouter.get(
 });
 
 commentsRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = commentsValidator.validate(
@@ -64,6 +67,7 @@ commentsRouter.post(
 commentsRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ commentsRouter.get(
 
 commentsRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ commentsRouter.put(
 
 commentsRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

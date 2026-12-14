@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import LayoutBindingEntity from "../core/layout-binding/entity";
 import LayoutBindingFactory from "../core/layout-binding/factory";
 import LayoutBindingSerializer from "../core/layout-binding/serializer";
 import LayoutBindingRepository from "../core/layout-binding/repository";
 import LayoutBindingValidator from "../core/layout-binding/validator";
 import LayoutBindingService from "../core/layout-binding/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/layout-bindings`;
 const layoutBindingRouter = Router();
-const layoutBindingValidator = new LayoutBindingValidator();
-const layoutBindingSerializer = new LayoutBindingSerializer();
+const layoutBindingValidator = new LayoutBindingValidator;
+const layoutBindingSerializer = new LayoutBindingSerializer;
 const layoutBindingService = new LayoutBindingService(
-    new LayoutBindingRepository(new LayoutBindingFactory())
+    new LayoutBindingRepository(new LayoutBindingFactory)
 );
 
 layoutBindingRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ layoutBindingRouter.get(
 });
 
 layoutBindingRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = layoutBindingValidator.validate(
@@ -64,6 +67,7 @@ layoutBindingRouter.post(
 layoutBindingRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ layoutBindingRouter.get(
 
 layoutBindingRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ layoutBindingRouter.put(
 
 layoutBindingRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

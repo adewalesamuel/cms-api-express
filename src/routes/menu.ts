@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import MenuEntity from "../core/menu/entity";
 import MenuFactory from "../core/menu/factory";
 import MenuSerializer from "../core/menu/serializer";
 import MenuRepository from "../core/menu/repository";
 import MenuValidator from "../core/menu/validator";
 import MenuService from "../core/menu/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/menus`;
 const menuRouter = Router();
-const menuValidator = new MenuValidator();
-const menuSerializer = new MenuSerializer();
+const menuValidator = new MenuValidator;
+const menuSerializer = new MenuSerializer;
 const menuService = new MenuService(
-    new MenuRepository(new MenuFactory())
+    new MenuRepository(new MenuFactory)
 );
 
 menuRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ menuRouter.get(
 });
 
 menuRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = menuValidator.validate(
@@ -64,6 +67,7 @@ menuRouter.post(
 menuRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ menuRouter.get(
 
 menuRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ menuRouter.put(
 
 menuRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);

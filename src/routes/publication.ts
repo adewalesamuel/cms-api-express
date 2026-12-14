@@ -3,24 +3,26 @@ import { httpStatus } from "node-http-exceptions";
 
 import config from "../config";
 import CONSTS from "../constants";
+import checkIntegerId from "../middlewares/check-integer-id";
+import { checkAuthUser } from "../middlewares/check-auth-user";
 import PublicationEntity from "../core/publication/entity";
 import PublicationFactory from "../core/publication/factory";
 import PublicationSerializer from "../core/publication/serializer";
 import PublicationRepository from "../core/publication/repository";
 import PublicationValidator from "../core/publication/validator";
 import PublicationService from "../core/publication/service";
-import checkIntegerId from "../middlewares/check-integer-id";
 
 const ENDPOINT = `${config.apiPrefix}/publications`;
 const publicationRouter = Router();
-const publicationValidator = new PublicationValidator();
-const publicationSerializer = new PublicationSerializer();
+const publicationValidator = new PublicationValidator;
+const publicationSerializer = new PublicationSerializer;
 const publicationService = new PublicationService(
-    new PublicationRepository(new PublicationFactory())
+    new PublicationRepository(new PublicationFactory)
 );
 
 publicationRouter.get(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const page = Number(req.query['page']) || null;
@@ -44,7 +46,8 @@ publicationRouter.get(
 });
 
 publicationRouter.post(
-    `${ENDPOINT}`, 
+    `${ENDPOINT}`,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const validated = publicationValidator.validate(
@@ -64,6 +67,7 @@ publicationRouter.post(
 publicationRouter.get(
     `${ENDPOINT}/:id`,
     checkIntegerId, 
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -79,7 +83,8 @@ publicationRouter.get(
 
 publicationRouter.put(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
 
     const id = Number(req.params['id']);
@@ -100,7 +105,8 @@ publicationRouter.put(
 
 publicationRouter.delete(
     `${ENDPOINT}/:id`,
-    checkIntegerId, 
+    checkIntegerId,
+    checkAuthUser,
     async (req: Request, res: Response) => {
         
     const id = Number(req.params['id']);
